@@ -1,0 +1,189 @@
+/* ── Waybar Style — Catppuccin Mocha Pill Bar ────────────────────────── */
+/* CSS variables are NOT supported in Waybar's GTK CSS engine.            */
+/* All colors are inlined as hex values.                                  */
+/*                                                                        */
+/* Catppuccin Mocha reference:                                            */
+/*   Base=#1e1e2e  Surface0=#313244  Text=#cdd6f4  Subtext0=#a6adc8       */
+/*   Overlay0=#6c7086  Mauve=#cba6f7  Green=#a6e3a1                       */
+/*   Yellow=#f9e2af    Red=#f38ba8    Lavender=#b4befe  Sapphire=#74c7ec  */
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+/* * { */
+/*     all: unset; */
+/*     font-family: "Rubik", "JetBrainsMono Nerd Font Propo", "Noto Sans"; */
+/*     font-size: 13px; */
+/*     letter-spacing: -0.5px; */
+/* } */
+
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+* {
+    all: unset;
+    /* Use Adwaita Sans as the primary font, with standard fallbacks */
+    font-family: "Adwaita Sans", sans-serif;
+    font-weight: bold; /* Added because your screenshot specifies 'Bold' */
+    font-size: 11pt;   /* Changed to 11 to match your screenshot, or keep your old 13px */
+    letter-spacing: -0.5px;
+}
+
+
+
+
+/* ── Bar Window ──────────────────────────────────────────────────────── */
+window#waybar {
+    background: transparent;
+    margin-top: 10px;
+}
+
+/* ── Center Pill ─────────────────────────────────────────────────────── */
+.modules-center {
+    background:    #1e1e2e;  /* Base */
+    color:         #cdd6f4;  /* Text */
+    border-radius: 99px;
+    padding:       2px 8px;
+    margin:        0 2px;
+}
+
+/* ── Modules Base Style ──────────────────────────────────────────────── */
+#clock, #pulseaudio, #network, #tray, #mpris, #custom-cava,
+#custom-prev, #custom-play, #custom-next {
+    background:    #313244;  /* Surface0 */
+    color:         #cdd6f4;  /* Text */
+    border-radius: 99px;
+    padding:       2px 10px;
+    margin:        3px 2px;
+}
+
+/* ── Custom Media Controls ───────────────────────────────────────────── */
+#custom-prev, #custom-play, #custom-next {
+    color:         #b4befe;  /* Lavender */
+    padding:       2px 8px;  /* Tighter padding for buttons */
+    margin:        3px 1px;  /* Closer together */
+}
+
+/* ── MPRIS (Music Player) ────────────────────────────────────────────── */
+#mpris {
+    color:         #b4befe;  /* Lavender */
+    font-style:    italic;
+    margin:        3px 1px;  /* Closer to the custom buttons */
+}
+
+/* ── Cava (Audio Visualizer) ─────────────────────────────────────────── */
+#custom-cava {
+    color:         #74c7ec;  /* Sapphire */
+    /* Add fallbacks just in case the specific Propo font isn't catching */
+    font-family:   "JetBrainsMono Nerd Font Propo", "JetBrains Mono Nerd Font", monospace; 
+    
+    /* THIS IS THE FIX: Stop the bars from trying to be bold */
+    font-weight:   normal;   
+    
+    /* Keep the bars slightly larger so they align well with the text */
+    font-size:     13px;     
+}
+
+
+
+
+/* ── Clock ───────────────────────────────────────────────────────────── */
+#clock {
+    font-weight:   500;
+}
+
+/* ── Workspaces ──────────────────────────────────────────────────────── */
+#workspaces {
+    background:    #1e1e2e;  /* Base */
+    border-radius: 99px;
+    padding:       2px 4px;
+    margin:        3px 2px;
+}
+
+#workspaces button {
+    background:    #313244;  /* Surface0 */
+    color:         #a6adc8;  /* Subtext0 */
+    border-radius: 99px;
+    padding:       2px 4px;
+    margin:        0 2px;
+    min-width:     10px;
+}
+
+#workspaces button.active {
+    background:  #cba6f7;    /* Mauve (Purple Accent) */
+    color:       #11111b;    /* Crust (Darkest) */
+    font-weight: 600;
+}
+
+#workspaces button.empty {
+    color: #6c7086;          /* Overlay0 */
+}
+
+/* ── Volume ──────────────────────────────────────────────────────────── */
+#pulseaudio.muted {
+    color: #6c7086;          /* Overlay0 */
+}
+
+/* ── Network ─────────────────────────────────────────────────────────── */
+#network.disconnected {
+    color: #f38ba8;          /* Red */
+}
+
+/* ── System Tray ─────────────────────────────────────────────────────── */
+#tray {
+    padding: 2px 8px;
+}
+
+/* ── Battery ─────────────────────────────────────────────────────────── */
+#battery {
+    background:     #a6e3a1; /* Green */
+    color:          #11111b; /* Crust */
+    border-radius:  99px;
+    padding:        2px 10px;
+    margin:         3px 2px;
+    font-weight:    600;
+    letter-spacing: -1px;
+}
+
+#battery.warning {
+    background: #f9e2af;     /* Yellow */
+    color:      #11111b;
+}
+
+#battery.critical {
+    background: #f38ba8;     /* Red */
+    color:      #11111b;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────────────── */
+tooltip {
+    background:    #1e1e2e;  /* Base */
+    color:         #cdd6f4;  /* Text */
+    border-radius: 12px;
+    padding:       10px;
+    margin:        10px;
+    border:        1px solid #313244;
+}
+
+
+
+
+
+/* ── Power Profile ───────────────────────────────────────────────────── */
+#custom-power_profile {
+    background:    #313244;  /* Surface0 */
+    border-radius: 99px;
+    padding:       2px 12px;
+    margin:        3px 2px;
+    font-size:     16px;     /* Icons look better slightly larger */
+}
+
+/* Optional: Different colors for different modes */
+#custom-power_profile.power-saver {
+    color: #a6e3a1; /* Green */
+}
+
+#custom-power_profile.balanced {
+    color: #cba6f7; /* Mauve */
+}
+
+#custom-power_profile.performance {
+    color: #f38ba8; /* Red */
+}

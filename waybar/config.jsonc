@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+
+    "modules-left": [],
+    "modules-center": [
+        "custom/cava",
+        "custom/prev",
+        "custom/play",
+        "mpris",
+        "custom/next",
+        "clock",
+        "hyprland/workspaces",
+        "pulseaudio",
+        "network",
+        "custom/power_profile", // Add it here
+        "battery",
+        "tray"
+    ],
+    "modules-right": [],
+
+
+
+    "custom/power_profile": {
+    "exec": "~/.config/waybar/scripts/power_profile.sh",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/power_profile.sh next",
+    "interval": 30,
+    "tooltip": true
+},
+
+    "custom/cava": {
+        "exec": "~/.config/waybar/scripts/cava.sh",
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "custom/prev": {
+        "format": "󰒮",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+    "custom/play": {
+        "format": "󰐊",
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+    "custom/next": {
+        "format": "󰒭",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+
+    "mpris": {
+        "format": "{dynamic}",
+        "format-paused": "<i>{dynamic}</i>",
+        "max-length": 35,
+        "tooltip-format": "{player} ({status})\n{dynamic}"
+    },
+
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "interval": 60,
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "persistent-workspaces": {
+            "DP1": [1, 2, 3, 4, 5]
+        },
+        "format": "{name}",
+        "on-click": "activate"
+    },
+
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "󰂯 {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "ignored-sinks": ["Easy Effects Sink"],
+        "tooltip": false
+    },
+
+    "network": {
+        "interface": "wlan0",
+        "format-wifi": "{icon} {essid}",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-disconnected": "󰌙 Disconnected",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} — {signalStrength}%\n{ipaddr}"
+    },
+
+    "battery": {
+        "format": "{capacity}%",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "tooltip-format": "{timeTo}\n{capacity}% — {power:.1f}W"
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8
+    }
+}

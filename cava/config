@@ -1,0 +1,37 @@
+# ── Cava Config — tuned for Waybar pill bar ──────────────────────────
+# Location: ~/.config/cava/config
+
+[general]
+# How many frequency bars to show — keep it small for the pill bar
+bars = 8
+
+# Higher framerate = smoother animation in the bar
+framerate = 60
+
+# Sensitivity: lower = bars don't max out on loud audio
+# Increase if bars are too short, decrease if always full
+sensitivity = 80
+
+# Smoothing — reduces jitter between frames
+# 0 = off, 1 = on
+autosens = 0
+
+[output]
+# Use waybar/raw mode so it outputs the 8-level block characters
+method = raw
+
+# raw_target must be stdout for waybar to read it
+raw_target = /dev/stdout
+
+# 8 levels using Unicode partial block characters
+# ▁▂▃▄▅▆▇█ — these actually show movement at high volumes
+# because they use partial fill, not full blocks
+data_format = ascii
+ascii_max_range = 7
+
+[smoothing]
+# Monstercat smoothing makes the bars flow more naturally
+monstercat = 1
+
+# Noise reduction — smooths out the lower frequencies
+noise_reduction = 77
